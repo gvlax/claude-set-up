@@ -19,3 +19,11 @@ App code under `routes/`, `db/`, `server.js`
 - One router file per resource in `routes/`; routes get data only through `db/store.js`.
 - `db/store.js` is an in-memory store (module-level array + `nextId` counter), reset on restart. State is shared across tests in the same process, so tests must not assume exact user counts/ids.
 - `.env` is git-ignored (see `.env.example`); `.claude/settings.local.json` is git-ignored too.
+
+## Conventions
+
+- Use `require`/`module.exports`, not `import`/`export` (ESLint `sourceType: script`).
+- Write tests with `node:test` + `node:assert` + `supertest` in `tests/`, not Jest/Mocha.
+- Access data through `db/store.js`, not by touching data structures from route files.
+- Return errors as `res.status(<code>).json({ error: "<message>" })`, not plain text or `res.send`.
+- Convert `req.params.id` with `Number(...)` before lookup; store ids are numbers, not strings.
