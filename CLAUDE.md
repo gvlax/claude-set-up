@@ -5,6 +5,14 @@ Guidance for this repository.
 Express 4 API (CommonJS, Node 22 in CI) 
 App code under `routes/`, `db/`, `server.js`
 
+## Conventions
+
+- Use `require`/`module.exports`, not `import`/`export` (ESLint `sourceType: script`).
+- Write tests with `node:test` + `node:assert` + `supertest` in `tests/`, not Jest/Mocha.
+- Access data through `db/store.js`, not by touching data structures from route files.
+- Return errors as `res.status(<code>).json({ error: "<message>" })`, not plain text or `res.send`.
+- Convert `req.params.id` with `Number(...)` before lookup; store ids are numbers, not strings.
+
 ## Commands
 
 - `npm run dev` — start with `node --watch` on http://localhost:3000 (`PORT` env overrides)
@@ -20,10 +28,4 @@ App code under `routes/`, `db/`, `server.js`
 - `db/store.js` is an in-memory store (module-level array + `nextId` counter), reset on restart. State is shared across tests in the same process, so tests must not assume exact user counts/ids.
 - `.env` is git-ignored (see `.env.example`); `.claude/settings.local.json` is git-ignored too.
 
-## Conventions
 
-- Use `require`/`module.exports`, not `import`/`export` (ESLint `sourceType: script`).
-- Write tests with `node:test` + `node:assert` + `supertest` in `tests/`, not Jest/Mocha.
-- Access data through `db/store.js`, not by touching data structures from route files.
-- Return errors as `res.status(<code>).json({ error: "<message>" })`, not plain text or `res.send`.
-- Convert `req.params.id` with `Number(...)` before lookup; store ids are numbers, not strings.
