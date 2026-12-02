@@ -3,7 +3,7 @@
 ## Kept in CLAUDE.md, and why
 - **Commands** (dev, test, single test, lint, CI): Claude can't guess that tests use Node's built-in runner or that CI runs lint + test.
 - **Architecture** (`server.js` exports `app`, routers → `db/store.js`, in-memory state): needs several files to infer, and explains why tests import `app` and share state.
-- **Conventions** (`require` not `import`, `node:test` not Jest, store not direct data, `{ error }` JSON shape, `Number(id)`): the rules Claude would otherwise break or ask about.
+- **Conventions** (`require` not `import`, `node:test` not Jest, store not direct data, router per resource, `{ error }` JSON shape, `Number(id)`, status codes): the rules Claude would otherwise break or ask about.
 
 ## Removed from CLAUDE.md, and why
 - The "small app" description: the app will grow, so it would go stale.
